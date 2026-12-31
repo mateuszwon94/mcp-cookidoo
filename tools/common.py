@@ -10,6 +10,7 @@ import re
 from collections.abc import Callable
 from typing import Annotated, Any
 
+from fastmcp.apps import AppConfig
 from fastmcp.exceptions import ToolError
 from pydantic import Field
 
@@ -27,14 +28,19 @@ MAX_NAME_LENGTH = 200
 IdList = Annotated[list[str], Field(max_length=MAX_IDS)]
 Page = Annotated[int, Field(ge=0, le=1000, description="Page number, starting at 0")]
 
-_registry: list[tuple[Callable[..., Any], dict]] = []
+_registry: list[tuple[Callable[..., Any], dict, AppConfig | None]] = []
 
 
-def tool(annotations: dict) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
-    """Mark a function as an MCP tool, to be registered by tools.register()."""
+def tool(
+    annotations: dict, app: AppConfig | None = None
+) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
+    """
+    Mark a function as an MCP tool, to be registered by tools.register(). app links the tool to
+    the ui:// resource that draws its result.
+    """
 
     def decorator(fn: Callable[..., Any]) -> Callable[..., Any]:
-        _registry.append((fn, annotations))
+        _registry.append((fn, annotations, app))
         return fn
 
     return decorator

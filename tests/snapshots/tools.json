@@ -165,6 +165,15 @@
         "recipe_id"
       ]
     },
+    "get_recipe_images": {
+      "readOnlyHint": true,
+      "destructiveHint": null,
+      "idempotentHint": null,
+      "openWorldHint": true,
+      "params": [
+        "recipe_ids"
+      ]
+    },
     "get_shopping_list": {
       "readOnlyHint": true,
       "destructiveHint": null,

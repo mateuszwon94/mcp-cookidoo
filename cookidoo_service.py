@@ -391,6 +391,24 @@ class CookidooService:
             return CookidooSearchResult(recipes=[], total=0)
         return cookidoo_search_result_from_json(result, api.localization)
 
+    async def get_ratings(self, recipe_ids: list[str]) -> dict[str, tuple[float, int]]:
+        """
+        Average rating and number of ratings of catalogue recipes, by recipe ID.
+
+        Only the search endpoint returns ratings; recipes without any are left out.
+        """
+        api = await self.client()
+        await api._ensure_endpoints()
+        locale = api.localization.language.split("-")[0]
+        url = api.api_endpoint / api._path("search:home").format(locale=locale)
+        params = {"ids": ",".join(recipe_ids), "limit": str(len(recipe_ids))}
+        result: Any = await api._request_json("get", url, "loading ratings", params=params)
+        return {
+            item["id"]: (round(float(item["rating"]), 1), int(item["numberOfRatings"]))
+            for item in (result or {}).get("data", [])
+            if item.get("id") in recipe_ids and item.get("rating") and item.get("numberOfRatings")
+        }
+
     async def get_recipe_details(self, recipe_id: str) -> CookidooShoppingRecipeDetails:
         api = await self.client()
         return await api.get_recipe_details(recipe_id)

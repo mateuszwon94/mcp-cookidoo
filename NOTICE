@@ -26,6 +26,14 @@ vitaliemiron/cookidoo-mcp (Apache License 2.0)
   update) in recipe_images.py, modified as described in that file's header; and the
   add-then-remove-with-rollback approach of move_in_meal_plan.
 
+@modelcontextprotocol/ext-apps 1.7.5 (Apache License 2.0; parts still under the MIT License)
+  https://github.com/modelcontextprotocol/ext-apps
+  Copyright (c) Model Context Protocol contributors
+  Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+  and the MIT License
+  Used: dist/src/app-with-deps.js, unmodified, as tools/mcp_app_sdk.js. The file bundles its
+  dependencies @modelcontextprotocol/sdk (MIT) and zod (MIT).
+
 Projects used for reference only (no code copied)
 -------------------------------------------------
 - sisques-labs/cookidoo-mcp (GPL-3.0): feature checklist only.

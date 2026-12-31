@@ -1,0 +1,2 @@
+# Vendored: byte-identical to the npm package (its hash is tested)
+tools/mcp_app_sdk.js -text linguist-vendored

@@ -77,7 +77,7 @@ def stage(target: Path) -> Path:
     (target / "tools").mkdir(parents=True)
     for name in FILES:
         shutil.copy2(ROOT / name, target / name)
-    for module in sorted((ROOT / "tools").glob("*.py")):
+    for module in [*sorted((ROOT / "tools").glob("*.py")), ROOT / "tools" / "mcp_app_sdk.js"]:
         shutil.copy2(module, target / "tools" / module.name)
     (target / "manifest.json").write_text(
         json.dumps(manifest(), indent=2, ensure_ascii=False) + "\n"

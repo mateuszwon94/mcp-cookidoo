@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Added
+- `get_recipe_images`: shows 1 to 5 recipes in the chat as cards with photo, linked name,
+  rating, preparation and total time, difficulty and servings (labels in English and Polish).
+  Takes recipe IDs or Cookidoo links, also of your own recipes. Works in clients that support
+  MCP Apps; others get the same facts as text. The server instructions ask the assistant to
+  use the cards whenever it presents recipes
+
 ## [2.3.1] - 2026-12-05
 
 ### Fixed

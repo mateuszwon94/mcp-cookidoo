@@ -12,6 +12,7 @@ An MCP (Model Context Protocol) server for interacting with the Thermomix Cookid
 
 - **Recipe Search**: Find recipes by keywords and/or ingredients, with a maximum total time
 - **Recipe Details**: Fetch ingredients, steps and times of any Cookidoo recipe
+- **Recipe Cards**: Recipes appear in the chat with photo, rating, times, difficulty and servings, in clients that support [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview)
 - **Custom Recipes**: List, read, create, update and delete the recipes on your own account
 - **Shopping List**: Add recipes and items, tick them off, rename, remove or clear
 - **Meal Plan**: See the week, plan recipes on a day or remove them
@@ -164,6 +165,7 @@ safety layer on top of your client's approval prompt.
 | **Recipes** | | |
 | `search_recipes` | read | Search recipes by query, ingredients and max total time |
 | `get_recipe_details` | read | Get ingredients, steps and times of a recipe by ID |
+| `get_recipe_images` | read | Show 1 to 5 recipes (IDs or Cookidoo links, also your own) as cards with photos; clients without MCP Apps get the same facts as text, without the photo |
 | **Custom recipes** | | |
 | `list_custom_recipes` | read | List the custom recipes on your account |
 | `get_custom_recipe` | read | Get a custom recipe as editable JSON |
@@ -304,6 +306,9 @@ Catalogue recipes are Vorwerk's content: keep the backup private, never in a pub
   anything but JPEG/PNG/WebP up to 10 MB are refused; images are re-encoded and their
   metadata (EXIF, GPS location) removed before upload. With Docker, mount that folder
   read-only (`-v ~/RecipePhotos:/photos:ro -e COOKIDOO_IMAGE_DIRS=/photos`).
+
+- The recipe cards run in the client's sandbox. They may load photos from `assets.tmecosys.com`
+  (Cookidoo's image host) and nothing else; recipe names are only ever inserted as text.
 
 See [SECURITY.md](SECURITY.md) for the threat model and how to report a vulnerability.
 
